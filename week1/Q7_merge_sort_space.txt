@@ -1,0 +1,14 @@
+Space Complexity of Merge Sort vs. Quick Sort
+
+- **Merge Sort**
+  - **Space Complexity:** O(n) auxiliary space.
+  - It allocates temporary arrays (or lists) to hold the merged halves at each level of recursion.
+  - The extra memory needed is proportional to the size of the input because the algorithm cannot sort in‑place without a buffer.
+
+- **Quick Sort**
+  - **Space Complexity:** O(log n) average‑case auxiliary space.
+  - It sorts *in‑place* by partitioning the array and recursing on the sub‑arrays.
+  - The only extra space comes from the recursion call stack, which, for a balanced partition, has depth ≈ log n.
+
+**Why the difference?**
+Merge sort needs a separate buffer to combine two sorted sub‑lists, while quick sort rearranges elements within the original array, needing only the stack for recursion. Hence merge sort uses linear extra memory, whereas quick sort’s extra memory grows only logarithmically.

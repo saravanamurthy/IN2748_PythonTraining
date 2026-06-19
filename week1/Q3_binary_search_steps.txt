@@ -1,0 +1,9 @@
+Binary Search – Maximum Steps
+
+For a sorted array of size N, the worst‑case number of comparisons performed by binary search is ⌈log₂ N⌉.
+
+- N = 1,000,000
+- log₂ 1,000,000 ≈ 19.93
+- Ceiling → **20 steps**
+
+Thus, in the worst case binary search will examine at most 20 elements.

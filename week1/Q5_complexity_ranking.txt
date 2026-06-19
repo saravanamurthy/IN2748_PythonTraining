@@ -1,0 +1,11 @@
+Complexity Ranking – Fastest to Slowest
+
+1. **O(1)**                        Fastest (constant time)
+2. **O(log n)**                  Logarithmic
+3. **O(n)**                      Linear
+4. **O(n log n)**                 Linearithmic
+5. **O(n²)**                    Quadratic
+6. **O(2ⁿ)**                  Exponential
+7. **O(n!)**                    Factorial  Slowest
+
+The list is ordered from the algorithm that grows most slowly (best performance) to the one that grows most quickly (worst performance).

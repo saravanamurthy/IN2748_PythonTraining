@@ -1,0 +1,15 @@
+# Q8 – Time estimation for O(n²) vs O(n)
+# Given: O(n) algorithm takes 5 ms for n = 1,000.
+# For an O(n²) algorithm on the same input size:
+#   Time_O(n²) ≈ 5 ms * (n² / n) = 5 ms * n = 5 ms * 1,000 = 5,000 ms ≈ 5 s
+# Explanation:
+#   - Linear algorithm scales proportionally to n.
+#   - Quadratic algorithm scales proportionally to n², i.e., n times slower than linear for the same n.
+#   - Therefore, multiply the linear runtime by n (1,000) to get the quadratic runtime.
+# Result: Approximately **5 seconds**.
+
+if __name__ == "__main__":
+    n = 1_000
+    linear_time_ms = 5
+    quadratic_time_ms = linear_time_ms * n
+    print(f"For n={n}, O(n) → {linear_time_ms} ms, O(n²) → {quadratic_time_ms} ms ({quadratic_time_ms/1000:.2f} s)")
