@@ -1,0 +1,33 @@
+Q6 – LIFO vs FIFO: Stacks and Queues
+
+LIFO (Last In, First Out) – Stack
+- The most recently added item is the first to be removed.
+- Real‑world examples:
+  * A stack of plates in a cafeteria – you take the plate on top.
+  * The browser "Back" button – you revisit the most recently visited page first.
+  * Undo history in a text editor – the last action is undone first.
+
+FIFO (First In, First Out) – Queue
+- The earliest added item is the first to be removed.
+- Real‑world examples:
+  * A line at a ticket counter – the person who arrived first is served first.
+  * Print queue – documents print in the order they were sent.
+  * Message queues (e.g., RabbitMQ, Kafka) – messages are processed in order.
+
+When to choose a Stack over a Queue
+- When you need to reverse order or backtrack (e.g., DFS, undo/redo, expression evaluation).
+- When processing nested structures (e.g., matching parentheses, recursive call simulation).
+- When the most recent item is always the most relevant (e.g., browser history, function call stack).
+
+When to choose a Queue over a Stack
+- When fairness or ordering matters (e.g., BFS, task scheduling, request handling).
+- When items should be processed in the same order they arrive.
+- When implementing producer–consumer patterns.
+
+Summary Table
+| Feature    | Stack (LIFO)           | Queue (FIFO)           |
+|------------|------------------------|------------------------|
+| Order      | Last in, first out     | First in, first out    |
+| Insert     | push (top)             | enqueue (rear)         |
+| Remove     | pop (top)              | dequeue (front)        |
+| Use cases  | DFS, undo, parsing     | BFS, scheduling, I/O   |

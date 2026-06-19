@@ -1,0 +1,33 @@
+Q2 – Hash Collisions: Separate Chaining vs Open Addressing
+
+What is a hash collision?
+A collision occurs when two different keys produce the same hash index (i.e., hash(key_a) % capacity == hash(key_b) % capacity). Since the table has a finite number of buckets, collisions are inevitable as the table fills up.
+
+---
+
+Separate Chaining
+- Each bucket holds a linked list (or Python list) of all entries that hash to that index.
+- On collision, the new entry is simply appended to the chain at that bucket.
+- Pros:
+  * Simple to implement.
+  * Load factor can exceed 1.0 (more entries than buckets).
+  * Deletion is straightforward.
+- Cons:
+  * Extra memory for list/node pointers.
+  * Cache‑unfriendly (nodes may be scattered in memory).
+
+Open Addressing (Linear Probing)
+- All entries are stored directly in the table array (no chains).
+- On collision, probe the next slot (index + 1, index + 2, ...) until an empty slot is found.
+- Pros:
+  * Better cache performance (data is contiguous).
+  * No extra pointer overhead.
+- Cons:
+  * Clustering: consecutive occupied slots slow down lookups.
+  * Load factor must stay well below 1.0 (typically < 0.7).
+  * Deletion requires special "tombstone" markers.
+
+---
+
+Which does Python's dict use?
+Python's dict uses **open addressing** with a probing scheme (not simple linear probing but a perturbation‑based approach). It keeps the load factor below ~2/3 and resizes the table when it gets too full. This gives excellent cache performance and fast lookups for typical use cases.

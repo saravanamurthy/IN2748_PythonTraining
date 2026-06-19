@@ -1,0 +1,31 @@
+## When to Use a Set Instead of a List
+
+Sets provide *O(1)* average‑time membership tests and automatically enforce uniqueness. Use a set whenever you need fast look‑ups or need to guarantee that each element appears only once.
+
+### Real‑world Example 1 – Detecting Duplicate Email Addresses
+```python
+# Given a stream of email addresses, quickly check if we have seen one before
+seen_emails = set()
+for email in incoming_emails:
+    if email in seen_emails:
+        print('Duplicate:', email)
+    else:
+        seen_emails.add(email)
+```
+The set lets us detect duplicates in constant time per email.
+
+### Real‑world Example 2 – Tracking Unique Visitors on a Website
+```python
+# Store visitor IDs (e.g., UUIDs) to know if a visitor is new
+unique_visitors = set()
+if visitor_id not in unique_visitors:
+    unique_visitors.add(visitor_id)
+    # First‑time visitor logic here
+```
+Again, membership checks are O(1), which is far more efficient than scanning a list of potentially millions of IDs.
+
+---
+**Why not a list?**
+- Membership test in a list is O(n).
+- Lists allow duplicates, which may be undesirable.
+- Sets give clear semantics for “a collection of distinct items”.

@@ -1,0 +1,15 @@
+## Time Complexity of Membership Checks
+
+| Container | Operation | Time Complexity (average) | Reason |
+|-----------|-----------|---------------------------|--------|
+| **List** | `x in lst` | **O(n)** | Must scan elements sequentially until a match is found. |
+| **Set** | `x in s` | **O(1)** | Implemented as a hash table; hash lookup is constant time. |
+| **Dictionary** | `key in d` | **O(1)** | Keys are stored in a hash table, giving constant‑time look‑up. |
+
+**Why the differences?**
+- **List** stores items in order without hashing, so searching requires linear traversal.
+- **Set** and **dict** maintain an internal hash table mapping each element/key to a bucket, enabling direct access via the hash value.
+- Hash collisions are resolved but still give amortised O(1) performance.
+
+---
+**Practical implication**: When you need frequent membership tests, prefer a set or dict over a list.

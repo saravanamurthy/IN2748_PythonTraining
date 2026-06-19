@@ -1,0 +1,21 @@
+## Q7 – Mutable objects as dictionary keys
+
+In Python, dictionary keys **must be hashable**. An object is hashable if its hash value never changes during its lifetime and it supports equality comparison.
+
+- **Mutable objects** (e.g., `list`, `dict`, `set`) are **not hashable** because their contents can change, which would alter their hash value and break the dictionary’s internal lookup table.
+- Attempting to use a mutable object as a key raises a `TypeError`:
+```python
+my_dict = {}
+my_key = [1, 2, 3]   # a list (mutable)
+my_dict[my_key] = "value"  # TypeError: unhashable type: 'list'
+```
+
+**Why this restriction?**
+- Dictionaries store keys in a hash table. The hash is computed once when the key is inserted and used to locate the bucket.
+- If the key’s contents changed afterwards, the stored hash would no longer correspond to the key’s current state, making look‑ups unreliable and potentially corrupting the table.
+
+**Work‑arounds**
+- Convert the mutable object to an immutable representation (e.g., use a `tuple` instead of a `list`).
+- Use the object’s `id` (memory address) as a key if identity is what you need, though this is rarely recommended.
+
+In short, **only immutable, hashable types** like `int`, `str`, `float`, `tuple` (containing only hashable items), and custom objects that define a stable `__hash__` may be used as dictionary keys.

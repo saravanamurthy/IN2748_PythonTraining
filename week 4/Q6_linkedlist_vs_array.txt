@@ -1,0 +1,23 @@
+# Q6 – When to choose a linked list over a Python list (array)
+
+## Situations where a linked list is preferable
+
+1. **Frequent insertions or deletions at the front or middle**
+   - In a Python list (dynamic array) inserting or deleting at an arbitrary index requires shifting all subsequent elements, which is **O(n)**.
+   - A singly linked list can insert or delete a node given a reference to its predecessor in **O(1)** time.
+
+2. **Unknown or constantly changing size**
+   - If the total number of elements is not known ahead of time and the list grows/shrinks frequently, a linked list avoids the cost of occasional array re‑allocations and copying.
+
+3. **Memory‑fragmentation tolerant environments**
+   - Linked lists allocate nodes individually, so they can make use of non‑contiguous memory. This can be useful when large contiguous blocks are scarce.
+
+4. **Implementing abstract data types that rely on node pointers**
+   - Structures such as stacks, queues (with cheap `popleft`), adjacency lists for graphs, or custom iterators often map naturally onto linked lists.
+
+## Trade‑offs (why you might still pick a Python list)
+- **Random access** – Python lists provide **O(1)** indexing, while linked lists need **O(n)** traversal.
+- **Cache locality** – Contiguous memory in arrays yields better CPU cache performance.
+- **Overall memory overhead** – Each node in a linked list stores an extra pointer, increasing per‑element memory usage.
+
+**Bottom line**: Choose a linked list when you need fast insert/delete at arbitrary positions and can tolerate slower random access; otherwise, a Python list is usually the better default choice.

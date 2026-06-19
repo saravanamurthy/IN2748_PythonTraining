@@ -1,0 +1,24 @@
+## Q5 – deque vs list for a queue
+
+# Why `deque` is preferred
+# --------------------------------
+# * **O(1) amortized** time for `popleft()` – removes the leftmost element.
+# * `list.pop(0)` is **O(n)** because all remaining elements must be shifted.
+# * `deque` also provides O(1) `append` at the right side.
+#
+# Therefore, when implementing a FIFO queue, `deque` gives constant‑time enqueue and dequeue, while a plain `list` degrades to linear time on each dequeue operation.
+
+# Example usage
+from collections import deque
+
+def queue_example():
+    q = deque()
+    # enqueue
+    q.append('first')
+    q.append('second')
+    # dequeue (O(1))
+    first = q.popleft()
+    return first, list(q)
+
+if __name__ == "__main__":
+    print(queue_example())
